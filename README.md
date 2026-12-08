@@ -21,6 +21,45 @@
 - 内置 5 套精致模板，样式可直接使用（HTML 源码 + 预览图 + PDF 成品），按岗位风格任选
 - 附带 PDF 处理脚本：渲染导出、页数校验、PDF 转图片（供 Agent 视觉复核旧简历）
 
+## 模板一览
+
+5 套模板均为手工调好的成品样式，选中即可直接产出，无需再调格式：
+
+<table>
+  <tr>
+    <td align="center" width="20%"><img src="assets/template_refs/images/极简纯白.png" alt="极简纯白" width="100%"/><br/><b>极简纯白</b><br/>单栏、克制留白，适合多数岗位</td>
+    <td align="center" width="20%"><img src="assets/template_refs/images/沉稳双栏.png" alt="沉稳双栏" width="100%"/><br/><b>沉稳双栏</b><br/>左栏信息 / 右栏经历，适合经历丰富者</td>
+    <td align="center" width="20%"><img src="assets/template_refs/images/典雅酒红.png" alt="典雅酒红" width="100%"/><br/><b>典雅酒红</b><br/>正式稳重，适合金融、咨询、国企</td>
+    <td align="center" width="20%"><img src="assets/template_refs/images/清新蓝灰.png" alt="清新蓝灰" width="100%"/><br/><b>清新蓝灰</b><br/>清爽明快，适合互联网、教育、运营</td>
+    <td align="center" width="20%"><img src="assets/template_refs/images/极客风尚.png" alt="极客风尚" width="100%"/><br/><b>极客风尚</b><br/>技术感强，适合研发、算法岗位</td>
+  </tr>
+</table>
+
+## 使用方法
+
+**1. 安装**（二选一）：
+
+- 放入技能目录：将整个仓库 clone 到 Agent 的 skills 目录，如 `~/.claude/skills/better-resume`；
+- 直接对话安装：向 Agent 发送——
+
+  > 帮我安装这个 skill：https://github.com/xiejunyu0531/better-resume
+
+**2. 调用**：向 Agent 提出需求即可，例如：
+
+> 用 better-resume 帮我根据这份 JD 改一份简历，输出一份可打印的 PDF。
+
+**3. 交互流程**（Agent 自动执行）：
+
+- 新建简历：选模板 → 访谈收集经历 → 尽早给出 HTML 初稿 → 确认后导出 PDF
+- 修改现有简历：基于你已有的简历（HTML/Word/PDF 均可）按 JD 定制——读 JD 与旧简历（PDF 会先转图片逐页理解）→ 确定样式策略 → 编辑/重写 HTML → 导出 PDF
+- 仅导出：已有 `.html` 时直接编译为 PDF
+
+**4. 手动导出**（不依赖 Agent 时）：
+
+```bash
+python scripts/render_pdf.py --in resume.html --out resume.pdf --paper A4
+```
+
 ## 目录结构
 
 ```
@@ -36,38 +75,6 @@ better-resume/
     ├── render_pdf.py           # HTML → PDF 渲染
     ├── pdf_page_count.py       # 校验页数是否为 1
     └── pdf_to_images.py        # PDF → 图片（用于视觉复核）
-```
-
-## 模板一览
-
-5 套模板均为手工调好的成品样式，选中即可直接产出，无需再调格式：
-
-| 模板 | 风格 |
-| --- | --- |
-| 极简纯白 | 单栏、克制留白，适合多数岗位 |
-| 沉稳双栏 | 左栏信息 / 右栏经历，适合经历丰富者 |
-| 典雅酒红 | 正式稳重，适合金融、咨询、国企 |
-| 清新蓝灰 | 清爽明快，适合互联网、教育、运营 |
-| 极客风尚 | 技术感强，适合研发、算法岗位 |
-
-## 使用方法
-
-**1. 安装**：将整个仓库放入 Agent 的 skills 目录（如 `~/.claude/skills/better-resume`），或在会话中直接引用 `SKILL.md` 所在路径。
-
-**2. 调用**：向 Agent 提出需求即可，例如：
-
-> 用 better-resume 帮我根据这份 JD 改一份简历，输出一份可打印的 PDF。
-
-**3. 交互流程**（Agent 自动执行）：
-
-- 新建简历：选模板 → 访谈收集经历 → 尽早给出 HTML 初稿 → 确认后导出 PDF
-- 修改旧简历：读 JD 与旧简历（PDF 会先转图片逐页理解）→ 确定样式策略 → 编辑/重写 HTML → 导出 PDF
-- 仅导出：已有 `.html` 时直接编译为 PDF
-
-**4. 手动导出**（不依赖 Agent 时）：
-
-```bash
-python scripts/render_pdf.py --in resume.html --out resume.pdf --paper A4
 ```
 
 ## 依赖

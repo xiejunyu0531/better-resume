@@ -66,7 +66,9 @@ python scripts/render_pdf.py --in resume.html --out resume.pdf --paper A4
 better-resume/
 ├── SKILL.md                    # 技能主文件（角色、访谈原则、内容/样式规范、工作流）
 ├── assets/
-│   ├── examples/jd.example.txt # JD 输入示例
+│   ├── examples/
+│   │   ├── jd.example.txt # JD 输入示例
+│   │   └── photo.png      # 证件照占位图（模板引用）
 │   └── template_refs/          # 5 套精致模板
 │       ├── html/               #   可编辑 HTML 源文件
 │       ├── images/             #   预览图（PNG）
